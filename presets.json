@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "name": "WinWin Seedter 临时精简",
+  "supportedBuilds": [19041, 19042, 19043, 19044, 19045, 22000, 22621, 22631, 26100],
+  "presets": [
+    {
+      "id": "game",
+      "name": "游戏加速",
+      "desc": "瓦洛兰特（国服）与三角洲通用：默认全部勾选（=全部禁用）。精简遥测、诊断、动画、索引、更新等外围项，然后把后台整体清空：除保留清单外全部结束，有没有窗口都清。Steam、壁纸引擎、启动器、聊天、浏览器、Office、夸克、各种助手与托盘工具统统算在内。保留任务栏桌面、开始菜单、Windows 原生输入法、音频、WiFi 与网络、显卡声卡驱动、反作弊、本工具自身。完整保留 Vanguard（vgc/vgk）、ACE、EAC、Riot 服务与驱动。"
+    },
+    {
+      "id": "valorant",
+      "name": "瓦洛兰特（国服）",
+      "desc": "最保守的一套：只做低风险的遥测、诊断、动画、索引类调整。绝对不碰 Vanguard（vgc/vgk）、EAC、Riot 相关服务和任何驱动级组件，避免被反作弊判定环境异常。"
+    },
+    {
+      "id": "delta",
+      "name": "三角洲",
+      "desc": "在游戏预设基础上，放开一部分中风险项（SysMain、搜索索引、打印后台等）。ACE 反作弊相关服务同样列入保护名单，永不触碰。"
+    },
+    {
+      "id": "dev",
+      "name": "项目加速",
+      "desc": "面向编译、容器、IDE 场景：默认全部勾选（=全部禁用）。关索引、关传递优化、暂停更新扫描、关动画，并清后台；清扫时额外保留编译环境（gcc/clang/cl、make/ninja/cmake/msbuild、IDE、node/python/java、docker/WSL、git），编译中途点加速也不会杀掉编译进程。浏览器与 Office 同样会结束，查文档请先保存。保留网络、音频、WMI、设备识别全套。"
+    },
+    {
+      "id": "geek",
+      "name": "自定义",
+      "desc": "默认全部不勾，由你自己挑。开放高风险项（主题、硬件自动检测、Hyper-V、BitLocker、强杀资源管理器、全盘清后台等），每一项都会标红并写明副作用。仅供了解后果的人使用，出问题自行回滚。"
+    }
+  ],
+  "actions": [
+    {"id":"svc_diagtrack","type":"service","target":"DiagTrack","name":"连接用户体验和遥测","desc":"微软遥测上报，持续上传使用数据。关闭不影响系统功能，是最常见的第一刀。","risk":"low","value":"disabled","presets":["all"],"default":true},
+    {"id":"svc_dmwappush","type":"service","target":"dmwappushservice","name":"WAP 推送消息路由","desc":"设备管理消息路由，普通家用机没有 MDM 环境，纯占资源。","risk":"low","value":"disabled","presets":["all"],"default":true},
+    {"id":"svc_wersvc","type":"service","target":"WerSvc","name":"Windows 错误报告","desc":"崩溃时收集并上传错误报告，会吃磁盘和网络。关闭后不再生成错误报告，不影响应用运行。","risk":"low","value":"disabled","presets":["all"],"default":true},
+    {"id":"svc_wdisvchost","type":"service","target":"WdiServiceHost","name":"诊断服务主机","desc":"疑难解答基础设施，关闭后自动诊断类功能不可用，日常无感。","risk":"low","value":"disabled","presets":["all"],"default":true},
+    {"id":"svc_wdisyshost","type":"service","target":"WdiSystemHost","name":"诊断系统主机","desc":"系统级诊断宿主，同上，关闭后仅影响自动诊断。","risk":"low","value":"disabled","presets":["all"],"default":true},
+    {"id":"svc_diagsvc","type":"service","target":"diagsvc","name":"诊断执行服务","desc":"运行诊断包（DiagPackage），关闭后疑难解答部分功能失效。","risk":"low","value":"disabled","presets":["all"],"default":true},
+    {"id":"svc_pla","type":"service","target":"pla","name":"性能日志与警报","desc":"性能计数器日志收集，只有做性能分析时才用得上。","risk":"low","value":"disabled","presets":["all"],"default":true},
+    {"id":"svc_wmiapsrv","type":"service","target":"wmiApSrv","name":"WMI 性能适配器","desc":"把性能计数器暴露给 WMI，本来就是按需启动，关掉无影响。","risk":"low","value":"disabled","presets":["all"],"default":true},
+    {"id":"svc_pcasvc","type":"service","target":"PcaSvc","name":"程序兼容性助手","desc":"检测老程序的兼容问题并弹提示，关闭后不再弹兼容性提示。","risk":"low","value":"disabled","presets":["all"],"default":true},
+    {"id":"svc_trkwks","type":"service","target":"TrkWks","name":"分布式链接跟踪","desc":"跟踪 NTFS 快捷方式的移动目标，家用几乎无感。","risk":"low","value":"disabled","presets":["all"],"default":true},
+    {"id":"svc_remotereg","type":"service","target":"RemoteRegistry","name":"远程注册表","desc":"允许远程修改本机注册表，单机使用关闭更安全。","risk":"low","value":"disabled","presets":["all"],"default":true},
+    {"id":"svc_winrm","type":"service","target":"WinRM","name":"Windows 远程管理","desc":"PowerShell 远程管理入口，不做远程运维可关。","risk":"low","value":"disabled","presets":["all"],"default":true},
+    {"id":"svc_wecsvc","type":"service","target":"Wecsvc","name":"事件收集器","desc":"把事件日志转发到收集服务器，单机没有这个场景。","risk":"low","value":"disabled","presets":["all"],"default":true},
+    {"id":"svc_wisvc","type":"service","target":"wisvc","name":"预览体验成员服务","desc":"Insider 预览计划相关，正式版用户用不到。","risk":"low","value":"disabled","presets":["all"],"default":true},
+    {"id":"svc_mapsbroker","type":"service","target":"MapsBroker","name":"离线地图管理","desc":"离线地图下载与更新，不用系统地图应用可关。","risk":"low","value":"disabled","presets":["all"],"default":true},
+    {"id":"svc_lfsvc","type":"service","target":"lfsvc","name":"定位服务","desc":"系统级定位，关闭后部分应用无法获取位置，地图/天气类会提示。","risk":"low","value":"disabled","presets":["all"],"default":true},
+    {"id":"svc_wpcmon","type":"service","target":"WpcMonSvc","name":"家长控制","desc":"家庭安全与屏幕使用时间，不用该功能可关。","risk":"low","value":"disabled","presets":["all"],"default":true},
+    {"id":"svc_smsrouter","type":"service","target":"SmsRouter","name":"SMS 路由","desc":"短信路由服务，台式机没有蜂窝模块，纯闲置。","risk":"low","value":"disabled","presets":["all"],"default":true},
+    {"id":"svc_autotime","type":"service","target":"autotimesvc","name":"手机网络时间同步","desc":"通过蜂窝网络校时，台式机不适用。","risk":"low","value":"disabled","presets":["all"],"default":true},
+    {"id":"svc_tzauto","type":"service","target":"tzautoupdate","name":"自动时区更新","desc":"随地理位置自动改时区，关闭后需手动设时区（跨时区出行要注意）。","risk":"low","value":"disabled","presets":["all"],"default":true},
+    {"id":"svc_defrag","type":"service","target":"defragsvc","name":"驱动器优化调度","desc":"计划碎片整理与 TRIM 调度。关闭后不再自动优化磁盘，可随时手动运行「优化驱动器」。","risk":"low","value":"disabled","presets":["all"],"default":true},
+
+    {"id":"svc_sysmain","type":"service","target":"SysMain","name":"预读取（Superfetch）","desc":"把常用程序预载入内存。SSD 上收益很小，关闭能省几百 MB；机械硬盘上会让程序冷启动变慢。","risk":"mid","value":"disabled","presets":["game","delta","dev","geek"],"default":false},
+    {"id":"svc_wsearch","type":"service","target":"WSearch","name":"Windows 搜索索引","desc":"后台索引文件内容。关闭后开始菜单和资源管理器搜索会变慢，甚至搜不到文件内容。","risk":"mid","value":"disabled","presets":["game","delta","dev","geek"],"default":false},
+    {"id":"svc_spooler","type":"service","target":"Spooler","name":"打印后台","desc":"不接打印机可关。关闭后打印机、虚拟打印机（含打印成 PDF）全部不可用。","risk":"mid","value":"disabled","presets":["game","delta","dev","geek"],"default":false},
+    {"id":"svc_printnotify","type":"service","target":"PrintNotify","name":"打印扩展与通知","desc":"打印机的扩展通知服务，配合打印后台一起关。","risk":"mid","value":"disabled","presets":["game","delta","dev","geek"],"default":false},
+    {"id":"svc_stisvc","type":"service","target":"stisvc","name":"Windows 图像采集（WIA）","desc":"扫描仪、相机导入用。关闭后这类设备无法导入图片。","risk":"mid","value":"disabled","presets":["game","delta","dev","geek"],"default":false},
+    {"id":"svc_tabletinput","type":"service","target":"TabletInputService","name":"触摸键盘与手写面板","desc":"触屏设备和手写笔依赖它。笔记本触屏用户不要关。","risk":"mid","value":"disabled","presets":["game","delta","dev","geek"],"default":false},
+    {"id":"svc_dssvc","type":"service","target":"DsSvc","name":"数据共享服务","desc":"应用之间共享数据的代理，关闭后部分 UWP 的分享/打开方式会失效。","risk":"mid","value":"disabled","presets":["game","delta","dev","geek"],"default":false},
+    {"id":"svc_dusm","type":"service","target":"DusmSvc","name":"数据使用量统计","desc":"统计各应用流量用量。关闭后「数据使用量」页面数据不再更新。","risk":"mid","value":"disabled","presets":["game","delta","dev","geek"],"default":false},
+    {"id":"svc_ncasvc","type":"service","target":"NcaSvc","name":"网络连接助手","desc":"辅助检测网络连通性。关闭后个别应用自带的网络诊断会变弱。","risk":"mid","value":"disabled","presets":["game","delta","dev","geek"],"default":false},
+    {"id":"svc_remoteaccess","type":"service","target":"RemoteAccess","name":"路由和远程访问","desc":"内置 VPN/路由服务，不用系统 VPN 服务端可关。","risk":"mid","value":"disabled","presets":["game","delta","dev","geek"],"default":false},
+    {"id":"svc_netcp","type":"service","target":"NetTcpPortSharing","name":"Net.Tcp 端口共享","desc":"WCF 端口共享，只有老式企业程序才会用到。","risk":"mid","value":"disabled","presets":["game","delta","dev","geek"],"default":false},
+    {"id":"svc_dosvc","type":"service","target":"DoSvc","name":"传递优化（更新 P2P）","desc":"Windows 更新走 P2P 分发，会占用上传带宽。部分系统把它设为受保护服务，管理员也改不动，会提示拒绝访问并自动跳过。","risk":"mid","value":"disabled","presets":["dev","geek"],"default":false},
+
+    {"id":"svc_shellhw","type":"service","target":"ShellHWDetection","name":"硬件自动播放检测","desc":"负责 U 盘/移动硬盘的热插拔识别与自动播放。关闭后可能出现插上不弹窗、设备不自动挂载。","risk":"high","value":"disabled","presets":["geek"],"default":false},
+    {"id":"svc_themes","type":"service","target":"Themes","name":"主题与视觉样式","desc":"关闭后整个系统退回经典外观，窗口样式全变，界面会很难看。仅追求极限性能的人考虑。","risk":"high","value":"disabled","presets":["geek"],"default":false},
+    {"id":"svc_hvhost","type":"service","target":"HvHost","name":"Hyper-V 主机服务","desc":"关闭后 WSL2、Docker Desktop、Windows 沙盒、虚拟机全部无法启动。","risk":"high","value":"disabled","presets":["geek"],"default":false},
+    {"id":"svc_sgrm","type":"service","target":"SgrmBroker","name":"System Guard 运行时监视","desc":"系统完整性监控组件。关闭会降低安全性，部分反作弊对它的状态更敏感。","risk":"high","value":"disabled","presets":["geek"],"default":false},
+    {"id":"svc_lmhosts","type":"service","target":"lmhosts","name":"TCP/IP NetBIOS 助手","desc":"局域网计算机名解析。关闭后 \\\\主机名 形式的共享访问可能失败，只能用 IP。","risk":"high","value":"disabled","presets":["geek"],"default":false},
+    {"id":"svc_bdesvc","type":"service","target":"BDESVC","name":"BitLocker 驱动器加密","desc":"关闭后已加密磁盘的开锁管理失效，重启可能进不了系统。硬盘没加密也不要用 BitLocker 的人再考虑。","risk":"high","value":"disabled","presets":["geek"],"default":false},
+
+    {"id":"tsk_appraiser","type":"task","target":"\\Microsoft\\Windows\\Application Experience\\Microsoft Compatibility Appraiser","name":"兼容性评估扫描","desc":"会定期扫描已装程序并吃满一个核心，是「CPU 莫名飙高」的头号元凶。","risk":"low","value":"disabled","presets":["all"],"default":true},
+    {"id":"tsk_progdata","type":"task","target":"\\Microsoft\\Windows\\Application Experience\\ProgramDataUpdater","name":"程序数据上传","desc":"配合兼容性评估上传程序清单，关掉可减少后台上传。","risk":"low","value":"disabled","presets":["all"],"default":true},
+    {"id":"tsk_startupapp","type":"task","target":"\\Microsoft\\Windows\\Application Experience\\StartupAppTask","name":"启动应用兼容性扫描","desc":"开机时扫描启动项兼容性，拖慢开机。","risk":"low","value":"disabled","presets":["all"],"default":true},
+    {"id":"tsk_consolidator","type":"task","target":"\\Microsoft\\Windows\\Customer Experience Improvement Program\\Consolidator","name":"客户体验计划汇总","desc":"收集并上传使用习惯数据，纯遥测。","risk":"low","value":"disabled","presets":["all"],"default":true},
+    {"id":"tsk_usbceip","type":"task","target":"\\Microsoft\\Windows\\Customer Experience Improvement Program\\UsbCeip","name":"USB 使用数据上报","desc":"统计 USB 设备使用情况并上传。","risk":"low","value":"disabled","presets":["all"],"default":true},
+    {"id":"tsk_diskdiag","type":"task","target":"\\Microsoft\\Windows\\DiskDiagnostic\\Microsoft-Windows-DiskDiagnosticDataCollector","name":"磁盘诊断数据收集","desc":"收集磁盘故障诊断数据，会在后台读盘。","risk":"low","value":"disabled","presets":["all"],"default":true},
+    {"id":"tsk_siuf","type":"task","target":"\\Microsoft\\Windows\\Feedback\\Siuf\\DmClient","name":"反馈征集客户端","desc":"微软满意度调查推送。","risk":"low","value":"disabled","presets":["all"],"default":true},
+    {"id":"tsk_werqueue","type":"task","target":"\\Microsoft\\Windows\\Windows Error Reporting\\QueueReporting","name":"错误报告排队上传","desc":"把崩溃报告排队上传，配合关闭 WerSvc 一起做。","risk":"low","value":"disabled","presets":["all"],"default":true},
+    {"id":"tsk_autochk","type":"task","target":"\\Microsoft\\Windows\\Autochk\\Proxy","name":"Autochk 代理","desc":"磁盘检查的代理任务，正常关机不会触发，留着也没用。","risk":"low","value":"disabled","presets":["all"],"default":true},
+    {"id":"tsk_memdiag","type":"task","target":"\\Microsoft\\Windows\\MemoryDiagnostic\\RunFullMemoryDiagnostic","name":"内存诊断计划","desc":"定期安排内存诊断，会占用内存和 CPU 时间片。","risk":"low","value":"disabled","presets":["all"],"default":true},
+    {"id":"tsk_powerdiag","type":"task","target":"\\Microsoft\\Windows\\Power Efficiency Diagnostics\\AnalyzeSystem","name":"能效分析","desc":"定期分析电源效率并生成报告，普通用户不看。","risk":"low","value":"disabled","presets":["all"],"default":true},
+    {"id":"tsk_defrag","type":"task","target":"\\Microsoft\\Windows\\Defrag\\ScheduledDefrag","name":"计划碎片整理","desc":"每周自动整理磁盘，会和游戏/编译抢 IO。可手动运行。","risk":"low","value":"disabled","presets":["all"],"default":true},
+    {"id":"tsk_winsat","type":"task","target":"\\Microsoft\\Windows\\Maintenance\\WinSAT","name":"Windows 体验指数评估","desc":"跑分用的评估任务，只在系统评分时有用。","risk":"low","value":"disabled","presets":["all"],"default":true},
+
+    {"id":"tsk_setsync","type":"task","target":"\\Microsoft\\Windows\\SettingSync\\BackgroundUploadTask","name":"设置同步后台上传","desc":"同步主题、浏览器设置等到微软账户，会占用网络。","risk":"mid","value":"disabled","presets":["dev","geek"],"default":false},
+    {"id":"tsk_wu_start","type":"task","target":"\\Microsoft\\Windows\\WindowsUpdate\\Scheduled Start","name":"Windows 更新定时启动","desc":"按计划拉起更新扫描。临时关闭可避免编译/游戏时突然下载。恢复快照即还原。","risk":"mid","value":"disabled","presets":["dev","geek"],"default":false},
+    {"id":"tsk_uo_scan","type":"task","target":"\\Microsoft\\Windows\\UpdateOrchestrator\\Schedule Scan","name":"更新编排扫描","desc":"更新编排器的扫描任务，和上面配套关。","risk":"mid","value":"disabled","presets":["dev","geek"],"default":false},
+
+    {"id":"reg_visualfx","type":"registry","target":"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VisualEffects","arg":"VisualFXSetting","kind":"dword","value":"2","name":"关闭窗口动画与阴影","desc":"设为「调整为最佳性能」，去掉淡入淡出、窗口阴影、动画。桌面观感变化明显，帧率有小幅收益。","risk":"low","presets":["all"],"default":true},
+    {"id":"reg_gamedvr","type":"registry","target":"HKCU\\System\\GameConfigStore","arg":"GameDVR_Enabled","kind":"dword","value":"0","name":"关闭 GameDVR 录制","desc":"关掉后台录制缓冲，能省一点显存和 CPU。","risk":"low","presets":["all"],"default":true},
+    {"id":"reg_appcapture","type":"registry","target":"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR","arg":"AppCaptureEnabled","kind":"dword","value":"0","name":"关闭游戏栏捕获","desc":"Win+G 游戏栏捕获开关，和 GameDVR 配套。","risk":"low","presets":["all"],"default":true},
+    {"id":"reg_transp","type":"registry","target":"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize","arg":"EnableTransparency","kind":"dword","value":"0","name":"关闭透明效果","desc":"关掉开始菜单/任务栏的亚克力透明，减少合成开销。","risk":"low","presets":["all"],"default":true},
+    {"id":"reg_taskbaranim","type":"registry","target":"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced","arg":"TaskbarAnimations","kind":"dword","value":"0","name":"关闭任务栏动画","desc":"任务栏按钮的切换动画，关掉更跟手。","risk":"low","presets":["all"],"default":true},
+    {"id":"reg_menudelay","type":"registry","target":"HKCU\\Control Panel\\Desktop","arg":"MenuShowDelay","kind":"string","value":"20","name":"菜单弹出延迟归零","desc":"默认 400ms，改成 20ms 后右键菜单几乎瞬开。","risk":"low","presets":["all"],"default":true},
+    {"id":"reg_startupdelay","type":"registry","target":"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize","arg":"StartupDelayInMSec","kind":"dword","value":"0","name":"取消开机启动项延迟","desc":"去掉登录后启动项的 10 秒延迟，开机更快看到桌面，但启动瞬间负载更集中。","risk":"mid","presets":["dev","geek"],"default":false},
+
+    {"id":"pw_high","type":"power","target":"8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c","name":"电源计划切到高性能","desc":"把处理器最小状态拉高，减少频率爬升延迟。笔记本会更耗电、更热。","risk":"low","presets":["all"],"default":true},
+
+    {"id":"proc_sweep","type":"process","target":"*","name":"清空后台（只保留系统必需）","desc":"默认结束当前登录会话里除保留清单外的所有程序，不管它有没有窗口、是不是预设过的。保留：任务栏与桌面(explorer)、开始菜单与搜索、Windows 原生输入法(微软拼音/ctfmon/触摸键盘)、音频、WiFi 与网络、显卡声卡网卡驱动及其面板、反作弊、终端、本工具自身，以及你此刻正在操作的那个窗口。Steam、浏览器、Office、夸克、豆包、远程协助工具、第三方输入法同样会被结束。未保存内容会丢，先保存再加速。","risk":"high","presets":["game","geek"],"default":true},
+    {"id":"proc_sweep_dev","type":"process","target":"*","keep":"cl.exe;link.exe;lib.exe;gcc.exe;g++.exe;clang.exe;clang++.exe;cc1plus.exe;as.exe;ld.exe;make.exe;mingw32-make.exe;ninja.exe;cmake.exe;msbuild.exe;devenv.exe;mspdbsrv.exe;vctip.exe;code.exe;idea64.exe;pycharm64.exe;webstorm64.exe;goland64.exe;clion64.exe;studio64.exe;node.exe;python.exe;pythonw.exe;java.exe;javaw.exe;javac.exe;gradle.exe;docker.exe;com.docker.backend.exe;wsl.exe;wslhost.exe;git.exe;cargo.exe;rustc.exe;go.exe;dotnet.exe;windres.exe","name":"清空后台（保留编译环境）","desc":"同样默认结束除保留清单外的所有程序，但额外保住编译环境：gcc/g++/clang/cl、make/ninja/cmake/msbuild、Code/IDEA/PyCharm、node/python/java、docker/WSL、git/cargo/go/dotnet。系统必需项（桌面、开始菜单、Windows 原生输入法、音频、网络、驱动、反作弊）同样保留。编译进行中点加速不会杀掉编译进程。","risk":"high","presets":["dev"],"default":true}
+  ]
+}
+
+
